@@ -1,0 +1,99 @@
+/* Inner pages: loaded after style.css and site.css. */
+:root{
+ --bg-color:var(--paper);--text-color:var(--ink);--link-color:var(--ink);--border-color:var(--ink);--accent-color:var(--ink);
+ --font-main:Iosevka,ui-monospace,monospace;--mono:Iosevka,ui-monospace,monospace;--max-width:none;
+ --fg-soft:var(--ink);--fg-faint:var(--ink);--rule:var(--ink);--rule-soft:color-mix(in srgb,var(--ink) 30%,transparent);--rule-faint:color-mix(in srgb,var(--ink) 18%,transparent);--panel-2:color-mix(in srgb,var(--paper) 70%,transparent)}
+@media (prefers-color-scheme:dark){:root{
+ --bg-color:var(--paper);--text-color:var(--ink);--link-color:var(--ink);--border-color:var(--ink);--accent-color:var(--ink);
+ --fg-soft:var(--ink);--fg-faint:var(--ink);--rule:var(--ink);--panel-2:color-mix(in srgb,var(--paper) 55%,transparent)}}
+body{margin:0;-webkit-font-smoothing:auto;text-rendering:auto;font-size:1.25rem;line-height:1.4}
+#main{max-width:none;margin:0;padding-top:var(--bar);overflow-x:clip}
+.body,.band{min-width:0}
+p,ul,ol{hyphens:manual;font-size:1.25rem;line-height:1.45}
+#main a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+#main a:hover,footer a:hover{background:var(--ink);color:var(--paper)}
+footer a{color:inherit;text-decoration:underline}
+code,pre code{font-family:var(--mono)}
+
+/* no rules anywhere: boxes are told apart by their fill and by space */
+/* (KaTeX is left alone: it draws fraction bars with borders) */
+#main *:not(input,select,textarea,.katex *),#main *:not(.katex *)::before,#main *:not(.katex *)::after,footer{border:0!important}
+#main pre,#main .news-box,#main .callout{background:color-mix(in srgb,var(--ink) 6%,transparent);padding:1rem 1.2rem}
+#main input,#main textarea,#main select{font:inherit}
+
+/* the title sits in the same left rail as the homepage section names */
+.page.research{background:var(--sweet)}.page.teaching{background:var(--sour)}.page.notes{background:var(--salty)}
+.page:not(.read){display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gutter);align-items:start;padding-inline:var(--pad)}
+.page:not(.read)>.wrap{padding-inline:0}
+.page:not(.read)>.band{position:sticky;top:var(--bar)}
+.band{padding-block:3rem 2.5rem}
+.page.read{background:var(--paper)}
+/* long reads: one column centred on the page, never closer to the edge than the rail */
+.page.read,.page.read+footer.wrap{--col:48rem;--start:max(var(--pad) + var(--rail) + var(--gutter),(100% - var(--col)) / 2)}
+.page.read .band{display:grid;grid-template-columns:var(--start) minmax(0,var(--col));align-content:start;padding-inline:0}
+.page.research .band{background:var(--sweet)}.page.teaching .band{background:var(--sour)}.page.notes .band{background:var(--salty)}
+.page.read .band>*{grid-column:2}
+#main.read .band>.breadcrumb{grid-column:1;grid-row:1/span 3;margin-left:var(--pad)}
+.page.read .body{padding-top:2.5rem;padding-inline:var(--start) var(--pad)}
+.page.read .body>*{max-width:var(--col)}
+#main h1,#main .band .h1,#main h2,#main h3,#main .band .deck,#main caption{font-size:1.25rem;line-height:1.4;letter-spacing:0}
+#main h1,#main .band .h1,#main h2,#main h3{font-weight:700;padding:0}
+#main .band h1,#main .band .h1{margin:1rem 0 0;max-width:48ch;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+#main .band .breadcrumb{margin:0;padding:0}
+#main .band .breadcrumb ol{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+#main .band .breadcrumb li{font-size:1rem;text-transform:none;letter-spacing:0}
+#main .band .breadcrumb li::before{content:none}
+#main .band .breadcrumb li::after{content:" /";white-space:pre}
+#main .band .breadcrumb .keep-last li:last-child::after{content:none}
+/* the page title right below already names the current page */
+#main .band .breadcrumb ol:not(.keep-last) li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#main .band .deck{max-width:60ch;margin-top:1rem}
+.body{padding-block:3rem 6rem;min-height:50vh}
+.page:not(.read) .body>section>p{max-width:60ch}
+#main h2{margin:3.5rem 0 1rem}
+#main .body>section:first-child>h2:first-child{margin-top:0}
+#main h3{margin:2rem 0 .6rem}
+#main table{margin:1.5rem 0 2rem;font-size:1.25rem;line-height:1.4}
+#main th{font-weight:700;font-size:1.25rem}
+#main td{padding:1rem .8rem 1rem 0}
+#main .pub-icon{width:0;padding:0;background:none}
+/* only the link highlights on hover, never the row behind it */
+#main tbody tr:hover,#main tbody td:hover{background:none}
+#main .ranking td:first-of-type{width:auto}
+#main .pub-table td:nth-of-type(3){font-weight:700}
+#main .sort-btn{font:inherit;color:inherit;padding:0;margin:0}
+#main .stata-fig img{max-width:100%}
+#main .deck{font-size:1.25rem;line-height:1.45}
+/* captions open with an arrow pointing up at their figure, as on the homepage */
+#main .fig-cap::before{content:"↑";content:"↑" / "";display:block}
+footer.wrap{margin:0;padding-block:3rem 5rem;padding-left:calc(var(--pad) + var(--rail) + var(--gutter));font-size:1.25rem;line-height:1.4}
+footer.wrap :is(p,small){font-size:inherit;line-height:inherit;margin:0}
+.page.read+footer.wrap{padding-left:var(--start)}
+.body>footer{margin-top:4rem}
+
+@media (max-width:60rem){
+ body{font-size:1.125rem}
+ p,ul,ol{font-size:1.125rem}
+ .page:not(.read),.page.read .band{display:block}
+ .page:not(.read)>.band{position:static;padding-bottom:0}
+ .page.read .band{padding-bottom:2rem}
+ .page.read .band,.page.read .body{padding-inline:var(--pad)}
+ #main.read .band>.breadcrumb{margin-left:0}
+ .page.read+footer.wrap{padding-left:var(--pad)}
+ footer.wrap{padding-left:var(--pad);font-size:1.125rem}
+ #main .band .breadcrumb ol{flex-direction:row;flex-wrap:wrap;column-gap:1ch}
+ .band{padding-top:1.5rem}
+ .body{padding-block:2rem 5rem}
+ #main h1,#main .band .h1,#main h2,#main h3,#main .deck,#main th{font-size:1.125rem}
+ #main .katex-display{overflow-x:auto;overflow-y:hidden}
+ #main .pub-table thead th:not(:first-child){display:none}
+ #main .pub-table tr{display:flex;flex-wrap:wrap;gap:0 1.2rem;align-items:baseline;padding:1.2rem 0}
+ #main .pub-table td{padding:0;min-width:0}
+ #main .pub-table td:nth-of-type(2){flex:0 0 100%}
+ #main .pub-table td:nth-of-type(3),#main .pub-table td:nth-of-type(4){display:block!important;visibility:visible}
+ #main .pub-table td:nth-of-type(4)::before{content:"Cited "}
+ #main table{font-size:1.0625rem;display:block;overflow-x:auto}
+}
+
+/* image-only links (Altmetric badges, figures) take no inverted block */
+#main a:has(img):is(:hover,:focus-visible){background:none}

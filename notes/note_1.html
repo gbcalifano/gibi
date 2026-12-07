@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>[1] The latent bias in latent class analysis</title>
 
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400-italic.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/700.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/800.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-symbols-2@5/400.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="stylesheet" href="../page.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍎</text></svg>">
 
 <!-- KaTeX (equations) -->
@@ -121,8 +128,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div id="main" role="main">
+<header class="bar wrap">
+    <span class="name"><a href="../index.html">Califano, G.</a></span>
+    <nav class="scale" aria-label="Primary">
+        <a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#teaching">Teaching</a><a href="../index.html#notes" aria-current="true">Notes</a><a href="../index.html#media">Media</a>
+        <span class="line" aria-hidden="true"><canvas class="mark" width="0" height="0"></canvas></span>
+    </nav>
+</header>
 
+<main id="main" class="page notes read">
+<div class="band wrap">
 <nav class="breadcrumb" aria-label="breadcrumb">
   <ol>
     <li><a href="../index.html">Home</a></li>
@@ -130,8 +145,13 @@
     <li>[1] The latent bias in latent class analysis</li>
   </ol>
 </nav>
+<h1 class="long">[1] The latent bias in latent class analysis</h1>
+</div>
+<div class="body wrap">
 
-<h1 class="h1">[1] The latent bias in latent class analysis</h1>
+
+
+
 <p class="deck">After you fit a latent class model, linking the classes to outcomes is trickier than it looks. The standard approach biases your estimates toward zero. Here is what goes wrong and how the <code>step3</code> command in Stata corrects it.</p>
 <p class="byline">Posted on <time datetime="2026-06-01">June 1, 2026</time> by Giovanbattista Califano</p>
 
@@ -360,7 +380,7 @@ taller.</p>
 
 <figure class="fig stata-fig">
   <img src="note_1_fig_1.svg" alt="Histogram with overlaid kernel density of student heights, showing a bimodal distribution">
-  <figcaption class="fig-cap">Figure 1. Distribution of student heights. The bimodal shape hints at two underlying subpopulations.</figcaption>
+  <figcaption class="fig-cap">Distribution of student heights. The bimodal shape hints at two underlying subpopulations.</figcaption>
 </figure>
 
 <pre><code>. sysuse height
@@ -432,7 +452,7 @@ Latent class marginal probabilities                      Number of obs = 4,071
 
 <figure class="fig stata-fig">
   <img src="note_1_fig_2.svg" alt="Fitted mixture components overlaid on the true sex-specific height distributions">
-  <figcaption class="fig-cap">Figure 2. Estimated mixture components (dashed) overlaid on the true sex-specific distributions (solid). The model recovers the two subpopulations well, though with some leakage near the overlap region.</figcaption>
+  <figcaption class="fig-cap">Estimated mixture components (dashed) overlaid on the true sex-specific distributions (solid). The model recovers the two subpopulations well, though with some leakage near the overlap region.</figcaption>
 </figure>
 
 <pre><code>. twoway (function .52*normalden(x,162.9026,6.526993), range(height)) (function .48*normalden(x,176.3803,7.747659), range(height)) (function .55*normalden(x, 163.0747, sqrt(42.44258)), range(height)) (function .45*normalden(x,177.2601,sqrt(51.78815)), range(height)), legend(label(1 "Female") label(2 "Male") label(3 "Class 1") label(4 "Class 2")) ytitle("Density") xtitle("Height (cm)")</code></pre>
@@ -628,8 +648,13 @@ Note: results might be inconsistent for % > 20
   <p><a href="../notes/index.html">More notes →</a></p>
   <p>Questions? Feel free to reach out: <a href="mailto:info@califano.xyz" data-goatcounter-click="ext_contact" data-goatcounter-title="Email contact">info@califano.xyz</a></p>
 </footer>
-
 </div>
+</main>
+
+<footer class="wrap" role="contentinfo">
+    <p><small>© Giovanbattista Califano 2026</small></p>
+</footer>
+<script src="../js/scale.js"></script>
 
 <script>
 document.querySelectorAll('pre:not(.stata-log)').forEach(function(pre) {

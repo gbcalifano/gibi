@@ -223,22 +223,6 @@ td:nth-of-type(5) { min-width: 120px; }
     text-align: center;
 }
 
-.stat-item {
-    flex: 1;
-}
-
-.stat-number {
-    font-size: 48px;
-    line-height: 48px;
-    font-weight: 700;
-}
-
-.stat-label {
-    font-size: 16px;
-    line-height: 18px;
-    margin-top: 6px;
-}
-
 footer {
     margin: 80px 0 40px 0;
     font-size: 16px;
@@ -272,12 +256,6 @@ button:focus {
     outline-offset: 2px;
 }
 
-.sketch img {
-    width: 15%;
-    height: auto;
-    display: block;
-}
-
 /* Link styled as button */
 .btn {
     display: inline-block;
@@ -303,240 +281,8 @@ button:focus {
     outline-offset: 2px;
 }
 
-/* Header holds the nav, aligned to the top right (above the wordmark) */
-.site-header {
-    display: flex;
-    justify-content: flex-end;
-}
-
-/* Primary site navigation — small, quiet, breadcrumb-sized, top-right */
-.site-nav {
-    margin-top: 8px;
-}
-
-.site-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 4px 18px;
-    margin: 0;
-    padding: 0;
-}
-
-.site-nav li::before {
-    content: none;
-    margin: 0;
-}
-
-.site-nav a {
-    font-size: 12px;
-    line-height: 1.4;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--fg-soft);
-    text-decoration: none;
-}
-
-.site-nav a:hover,
-.site-nav a:focus {
-    color: var(--text-color);
-    text-decoration: none;
-}
-
-/* Burger button — hidden on desktop, shown on mobile */
-.nav-toggle {
-    display: none;
-    background: none;
-    border: 1px solid var(--text-color);
-    padding: 8px 10px;
-    margin: 0;
-    cursor: pointer;
-    line-height: 0;
-    color: var(--text-color);
-    -webkit-appearance: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Don't inherit the global filled button:hover — on touch devices the hover
-   state sticks after a tap and turns the burger into a solid black square. */
-.nav-toggle:hover {
-    background: none;
-    color: var(--text-color);
-}
-
-.nav-toggle:active {
-    background: none;
-}
-
-.nav-toggle:focus {
-    outline: none;
-    background: none;
-}
-
-.nav-toggle:focus-visible {
-    outline: 2px solid var(--text-color);
-    outline-offset: 2px;
-}
-
-.nav-burger,
-.nav-burger::before,
-.nav-burger::after {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background: var(--text-color);
-    content: "";
-}
-
-.nav-burger::before { transform: translateY(-6px); }
-.nav-burger::after  { transform: translateY(4px); }
-
-@media (max-width: 600px) {
-    .nav-toggle {
-        display: block;
-    }
-    .site-nav ul {
-        display: none;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 10px;
-        margin-top: 12px;
-    }
-    .site-nav.open ul {
-        display: flex;
-    }
-    .site-nav a {
-        font-size: 14px;
-    }
-
-    /* Profile links: keep on one line, icons already set globally */
-    .profile-links {
-        flex-wrap: nowrap;
-        gap: 6px;
-    }
-}
-
-/* About — affiliation byline */
-.affiliation {
-    font-size: 17px;
-    line-height: 23px;
-    color: var(--fg-soft);
-    margin: 18px 0;
-    padding-left: 14px;
-    border-left: 2px solid var(--rule-soft);
-}
-.affiliation a {
-    color: var(--fg-soft);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-.affiliation a:hover {
-    color: var(--text-color);
-}
-
-/* About — affiliation rows: institutional logo beside the byline */
-.affil-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin: 18px 0;
-}
-.affil-logo {
-    flex: none;
-    height: clamp(44px, 11vw, 72px);
-    width: clamp(44px, 11vw, 72px);
-    object-fit: contain;
-    object-position: left center;
-    display: block;
-    margin-top: 2px;
-}
-.affil-body {
-    min-width: 0;
-}
-.affil-row .affiliation {
-    margin: 0;
-}
-.affil-body address {
-    font-style: normal;
-    font-size: 15px;
-    line-height: 21px;
-    color: var(--fg-faint);
-    margin-top: 6px;
-    padding-left: 14px;
-}
-
-/* About — profile links as a tidy chip row */
-.profile-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    margin: 20px 0;
-    padding: 0;
-    list-style: none;
-}
-.profile-links li::before {
-    content: none;
-    margin: 0;
-}
-.profile-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--text-color);
-    color: var(--text-color);
-    padding: 7px 11px;
-    text-decoration: none;
-}
-.profile-links a:hover,
-.profile-links a:focus {
-    background: var(--text-color);
-    color: var(--bg-color);
-    text-decoration: none;
-}
-.profile-links .ai {
-    display: inline-block;
-    font-size: 20px;
-    line-height: 1;
-}
-.profile-links .link-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* Selected-publications heading on homepage */
-.featured-pubs-heading {
-    margin-top: 30px;
-}
-
-/* Selected-publications table on homepage (title/authors/journal/abstract · year) */
-.selected-pubs td:first-of-type {
-    width: auto;
-    padding-left: 0;
-    background-image: none;
-}
-.selected-pubs td + td {
-    width: 1%;
-    white-space: nowrap;
-    vertical-align: top;
-    padding-left: 16px;
-}
 .pub-authors {
     color: var(--fg-soft);
-}
-.pub-abstract {
-    color: var(--fg-faint);
-}
-
-/* Teaching list spacing */
-.teaching-list li + li {
-    margin-top: 20px;
 }
 
 .altmetric-bar { display: none; }
@@ -559,13 +305,7 @@ button:focus {
         font-size: 20px;
         line-height: 24px;
     }
-    .stat-number {
-        font-size: 32px;
-        line-height: 32px;
-    }
-    .stat-label {
-        font-size: 14px;
-    }
+
     td:nth-of-type(3),
     td:nth-of-type(4),
     td:nth-of-type(5),
@@ -591,7 +331,7 @@ button:focus {
     #main {
         max-width: 100% !important;
     }
-    .sketch, button, .skip, .breadcrumb, .pub-icon {
+    button, .skip, .breadcrumb, .pub-icon {
         display: none !important;
     }
     a {
@@ -623,11 +363,6 @@ button:focus {
     }
 }
 
-
-/* ============================================================
-   Notes
-   ============================================================ */
-.notes-date { width: auto; white-space: nowrap; }
 hr { border: none; border-top: 1px solid var(--border-color); margin: 40px 0; }
 /* Inline code: hairline border, no fill — echoes the bordered code panels */
 code { font-family: Menlo, "Courier New", Courier, monospace; font-size: 0.85em; line-height: inherit;
@@ -748,8 +483,6 @@ svg .cell-hi { fill: var(--text-color); opacity: .07; }
 }
 #main .breadcrumb li { font-size: 12px; color: var(--fg-soft); }
 #main .breadcrumb li + li::before { color: var(--fg-faint); padding: 0 8px; }
-#main .breadcrumb a { color: var(--fg-soft); }
-#main .breadcrumb a:hover { color: var(--text-color); }
 /* 404's inline “Home / 404” crumb */
 #main header > p:first-child {
   font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-soft);
@@ -780,13 +513,6 @@ svg .cell-hi { fill: var(--text-color); opacity: .07; }
 
 /* homepage metrics → bordered panel like the tracker overview */
 #main .stats { border: 2px solid var(--rule); margin: 36px 0; text-align: center; }
-#main .stat-item { padding: 16px 18px; border-right: 1px solid var(--rule-soft); }
-#main .stat-item:last-child { border-right: none; }
-#main .stat-number { font-family: var(--mono); letter-spacing: -0.01em; }
-#main .stat-label {
-  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--fg-soft); margin-top: 8px;
-}
 
 /* command blocks → hard editorial border; output blocks → left rule only */
 #main pre { border: 1.5px solid var(--text-color); }
@@ -814,11 +540,6 @@ svg .cell-hi { fill: var(--text-color); opacity: .07; }
   #main .badge-none      { color: #888; }
 }
 
-@media (max-width: 767px) {
-  #main .stat-item { padding: 12px 8px; }
-}
-
-
 /* ============================================================
    Working Papers Tracker — brutalist redesign (scoped to #wpt)
    Ported from the React prototype · no demo mode · GitHub-backed
@@ -841,11 +562,11 @@ svg .cell-hi { fill: var(--text-color); opacity: .07; }
    Working Papers Tracker — brutalist design system
    Monochrome · Arial · hard borders · no radius · bold display
    Tracker-only tokens (used by #wpt). The neutral palette
-   (--fg-soft/--fg-faint/--rule*/--panel-2/--mono) is inherited
+   (--fg-soft, --fg-faint, --rule, --panel-2, --mono) is inherited
    from the global :root at the top of this file.
    ============================================================ */
 
-:root{
+#wpt{
   --bg: #ffffff;
   --fg: #000000;
   --panel: #ffffff;
@@ -861,7 +582,7 @@ svg .cell-hi { fill: var(--text-color); opacity: .07; }
   --st-rejected: #b00020;
 }
 
-@media (prefers-color-scheme: dark) {:root{
+@media (prefers-color-scheme: dark) {#wpt{
     --bg: #161616;
     --fg: #e8e8e8;
     --panel: #161616;
@@ -898,7 +619,7 @@ svg .cell-hi { fill: var(--text-color); opacity: .07; }
   align-items: center;
   margin-bottom: 12px;
   flex-wrap: wrap;
-}#wpt .crumb a{ color: var(--fg-soft); }#wpt .crumb a:hover{ color: var(--fg); }#wpt .crumb .sep{ opacity: 0.5; }#wpt .mast h1{
+}#wpt .crumb a{ color: var(--fg-soft); }#wpt .crumb .sep{ opacity: 0.5; }#wpt .mast h1{
   font-size: 58px;
   line-height: 0.95;
   font-weight: 700;

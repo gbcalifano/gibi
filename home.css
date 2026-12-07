@@ -1,0 +1,118 @@
+/* Homepage only (loaded after site.css; style.css is not used here).
+   One type size (the three metrics are the only exception); hierarchy comes from position and weight. No rules. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Iosevka,ui-monospace,monospace;font-size:1.25rem;line-height:1.4}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+a:hover{background:var(--ink);color:var(--paper)}
+h1,h2,h3{margin:0;font:inherit}
+h3{font-weight:700}
+p,figure,ul{margin:0;padding:0}
+img{max-width:100%}
+
+section{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gutter);padding-block:3rem 6rem}
+#about{padding-top:calc(var(--bar) + 3rem)}
+#research{background:var(--sweet);--sec:var(--sweet)}
+#teaching{background:var(--sour);--sec:var(--sour)}
+#notes{background:var(--salty);--sec:var(--salty)}
+#media{background:var(--bitter);--sec:var(--bitter)}
+/* the section name stays under the menu while its section scrolls by */
+.rail{position:sticky;top:var(--bar);align-self:start;font-weight:700;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+/* Two equal columns (three for courses and press). Every block starts on a column
+   edge, blocks in a row share a top line, and one spacing step separates rows. */
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem var(--gutter);align-content:start;align-items:start}
+.flow>*{grid-column:1/-1;min-width:0}
+
+/* captions carry an arrow pointing back at their image */
+figcaption,.cap{padding-top:.7rem}
+figcaption::before,.cap::before{content:"↑";content:"↑" / "";display:block}
+
+/* About */
+.flow>.lede{grid-column:1;max-width:48ch}
+.flow>.portrait{grid-column:2;width:min(19rem,100%)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.affs{display:grid;grid-template-columns:subgrid}
+.aff{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.aff img{width:auto;height:5.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 2.5ch}
+.wide img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+
+/* images take the colour of their section; full colour on hover or touch */
+.tint{background:var(--sec);overflow:hidden}
+.tint img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05) brightness(1.3);mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.tint img{mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.1)}}
+@media (hover:hover){.tint:hover img{filter:none;mix-blend-mode:normal}}
+@media (hover:none){.tint img{filter:none;mix-blend-mode:normal}}
+
+/* Research */
+.flow>.interests{grid-column:1;max-width:48ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter)}
+.stat b{display:block;font-weight:700;font-size:2.75rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.bars{display:flex;gap:2px;align-items:flex-end;height:12rem}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.4rem}
+.col i{display:block;width:min(3rem,70%);height:var(--h);background:var(--ink);border-radius:4px 4px 0 0;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.col.partial i{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px)}
+.col span{font-variant-numeric:tabular-nums}
+.col:hover span{font-weight:700}
+.armed .col i{transform:scaleY(0)}
+/* the chart keeps its space while loading, so menu links land on the right section */
+.chart[hidden]{display:block;visibility:hidden}
+.years{display:flex;gap:2px;margin-top:.4rem;min-height:1.4em}.years span{flex:1;text-align:center}
+
+#pubs{margin-bottom:-2rem}
+.pub{display:grid;grid-template-columns:subgrid;align-items:start}
+.pub>*{grid-row:1;min-width:0}
+.pub .pub-text{grid-column:1;max-width:48ch}
+.pub figure{grid-column:2}
+.p1 .pub-text{grid-column:2}
+.p1 figure{grid-column:1}
+.pub h3{margin:.4rem 0 .8rem}
+.pub p+p{margin-top:.8rem}
+.pub figure img{aspect-ratio:4/3;object-fit:cover}
+
+/* Teaching */
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter);row-gap:3rem}
+.course h3{margin:.4rem 0 .8rem}
+
+/* Notes */
+.notes{display:grid;grid-template-columns:subgrid}
+.note h3{margin-top:.4rem}
+.all{margin-top:-1rem}
+
+/* In the news */
+.news{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4rem var(--gutter)}
+.news a{display:flex;flex-direction:column;gap:.8rem;text-decoration:none}
+.mast{display:flex;align-items:center;height:5.5rem;padding:0 .2rem}
+.mast img{max-width:min(15rem,100%);max-height:3.4rem;filter:grayscale(1) invert(1) brightness(1.25) invert(1)}
+.m-bbc img{max-height:2.8rem}
+.news .head{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+/* a logo shows its own colours on hover; only the headline inverts */
+.news a:hover{background:none;color:inherit}
+.news a:hover .head{background:var(--ink);color:var(--paper)}
+@media (prefers-color-scheme:dark){.mast img{filter:grayscale(1) invert(1) brightness(1.25)}}
+.news a:is(:hover,:focus-visible) .mast img{filter:none}
+/* dark: flip lightness but keep the hue, so black wordmarks stay readable */
+@media (prefers-color-scheme:dark){.news a:is(:hover,:focus-visible) .mast img{filter:invert(1) hue-rotate(180deg)}}
+
+footer{margin:0;padding-block:3rem 5rem;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gutter)}
+footer p{grid-column:2}
+
+@media (max-width:60rem){
+  body{font-size:1.125rem}
+  section,footer{grid-template-columns:minmax(0,1fr)}
+  footer p{grid-column:1}
+  section{padding-block:2.5rem 4rem}
+  .rail{position:static;margin-bottom:2rem}
+  .flow{grid-template-columns:minmax(0,1fr);row-gap:3rem}
+  .flow>*,.flow>.lede,.flow>.portrait,.flow>.interests{grid-column:1}
+  .affs,.courses,.notes,.news,.pub{grid-template-columns:minmax(0,1fr);row-gap:2.5rem}
+  .pub{row-gap:1.5rem}
+  .pub>*,.pub .pub-text,.pub figure,.p1 .pub-text,.p1 figure{grid-column:1;grid-row:auto}
+  .flow>.portrait{width:13rem}
+  .stats{column-gap:1rem}
+  .wide img{aspect-ratio:4/3}
+  #pubs{margin-bottom:-1rem}
+  .years{min-height:2.25em}
+  .years span{font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){.col i{transition:none}}

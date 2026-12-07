@@ -1,0 +1,28 @@
+/* Shared by every public page: colour tokens and the menu drawn as a sensory line scale.
+   --rail is the width of "Califano, G.", so page content lines up under the first menu item. */
+:root{--ink:#000;--paper:#fff;--sweet:#ffe7da;--sour:#fcf7bb;--salty:#b2cfe6;--bitter:#d2ab8e;--bar:6.75rem;--pad:clamp(1.1rem,5vw,5rem);--rail:7.875rem;--gutter:3rem}
+@media (prefers-color-scheme:dark){:root{--ink:#fff;--paper:#000;--sweet:#45231b;--sour:#363208;--salty:#142c42;--bitter:#2f2015}}
+html{scroll-padding-top:var(--bar);scroll-behavior:smooth;scrollbar-gutter:stable}
+.wrap{padding-inline:var(--pad)}
+.skip,.skip:focus{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:1rem;top:1rem;width:auto;height:auto;overflow:visible;z-index:40;background:var(--paper)}
+
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;height:var(--bar);background:var(--paper);color:var(--ink);display:flex;align-items:flex-start;padding-top:1.1rem;gap:3rem;font:400 1.3125rem/1.4 Iosevka,ui-monospace,monospace;letter-spacing:normal;-webkit-font-smoothing:auto;text-rendering:auto}
+.bar .name{margin:0;font:inherit;font-weight:700;white-space:nowrap}
+.bar a{color:inherit;text-decoration:none}
+.bar a:hover{background:var(--ink);color:var(--paper)}
+.scale{position:relative;flex:1;display:flex;justify-content:space-between;padding-bottom:1.1rem;font-size:1.125rem}
+.scale a{position:relative}
+.scale a::after{content:"";position:absolute;left:50%;bottom:calc(-.75rem - 1px);width:1px;height:.55rem;background:var(--ink)}
+.scale a:hover,.scale a[aria-current]{font-weight:700}
+.line{position:absolute;left:0;right:0;bottom:.35rem;height:1px;background:var(--ink)}
+/* U+261D, drawn by js/scale.js on a canvas cropped to its ink */
+.line .mark{position:absolute;top:3px;left:0;font-size:2.5rem;color:var(--ink);pointer-events:none}
+
+@media (max-width:60rem){
+  :root{--bar:7.5rem}
+  .bar{flex-direction:column;align-items:stretch;padding-top:.8rem;gap:.4rem;font-size:1.1875rem}
+  .scale{flex:none;font-size:.9375rem}
+  .line .mark{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

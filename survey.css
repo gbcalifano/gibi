@@ -1,0 +1,16 @@
+/* fiori.html and francois.html: the site's type and Research colour, without the
+   menu, so that participants are not led away from the survey. */
+body{margin:0;min-height:100vh;background:var(--sweet);color:var(--ink);font-family:Iosevka,ui-monospace,monospace;font-size:1.25rem;line-height:1.45}
+main{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gutter);padding:3rem var(--pad)}
+.who{margin:0;font-weight:700;white-space:nowrap}
+.container{max-width:48ch}
+h1{margin:0 0 1rem;font-size:1.25rem;line-height:1.45;font-weight:700}
+.wave{display:block;font-size:2.75rem;line-height:1.1}
+p{margin:0}
+button{margin-top:2.5rem;border:0;cursor:pointer;font:700 1.25rem/1 Iosevka,ui-monospace,monospace;padding:1rem 2rem;background:var(--ink);color:var(--paper)}
+button:hover{background:var(--paper);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:60rem){
+  body{font-size:1.125rem}
+  main{grid-template-columns:minmax(0,1fr);row-gap:3rem;padding-block:1.5rem}
+}

@@ -8,7 +8,14 @@
     <meta name="author" content="Giovanbattista Califano">
     <meta name="keywords" content="Giovanbattista Califano, publications, consumer behaviour, food science, AI-generated food, sustainable food systems">
     <link rel="canonical" href="https://califano.xyz/publications.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400-italic.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/700.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/800.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-symbols-2@5/400.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="page.css">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Publications | Giovanbattista Califano">
@@ -42,34 +49,42 @@
 <body>
     <a class="skip" href="#main">Skip to main content</a>
 
-    <div id="main" role="main">
-        <header>
-            <nav class="breadcrumb" aria-label="Breadcrumb">
+    <header class="bar wrap">
+    <span class="name"><a href="index.html">Califano, G.</a></span>
+    <nav class="scale" aria-label="Primary">
+        <a href="index.html#about">About</a><a href="index.html#research" aria-current="true">Research</a><a href="index.html#teaching">Teaching</a><a href="index.html#notes">Notes</a><a href="index.html#media">Media</a>
+        <span class="line" aria-hidden="true"><canvas class="mark" width="0" height="0"></canvas></span>
+    </nav>
+</header>
+
+<main id="main" class="page research">
+<div class="band wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
                 <ol>
                     <li><a href="index.html">Home</a></li>
                     <li>Publications</li>
                 </ol>
             </nav>
-            <h1 class="h1">Publications</h1>
-        </header>
+<h1>Publications</h1>
+</div>
+<div class="body wrap">
 
         <section aria-labelledby="about">
             <h2 id="about" class="visually-hidden">About</h2>
-            <p>Data is fetched live from <a href="https://openalex.org/A5073519625" rel="me">OpenAlex</a>.</p>
+            <p>Source: <a href="https://openalex.org/A5073519625" rel="me">OpenAlex</a>.</p>
         </section>
 
         <section aria-labelledby="publications">
-            <div class="sketch" aria-hidden="true">
-              <img src="img/world.png" alt="">
-            </div>
             <div id="publications-list" aria-live="polite"></div>
         </section>
+</div>
+</main>
 
-        <footer role="contentinfo">
+<footer class="wrap" role="contentinfo">
             <p><small>© Giovanbattista Califano 2026</small></p>
             <p><small><a href="mailto:info@califano.xyz" data-goatcounter-click="ext_contact" data-goatcounter-title="Email contact">info@califano.xyz</a></small></p>
         </footer>
-    </div>
+<script src="js/scale.js"></script>
 
     <script>
         (function() {

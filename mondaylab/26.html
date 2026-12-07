@@ -7,7 +7,14 @@
     <meta name="description" content="Monday Lab 2026 — laboratorio di marketing agroalimentare di Giovanbattista Califano, Università degli Studi di Napoli Federico II.">
     <meta name="author" content="Giovanbattista Califano">
     <link rel="canonical" href="https://califano.xyz/mondaylab/26.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/400-italic.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/700.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5/800.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-symbols-2@5/400.css">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="stylesheet" href="../page.css">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Monday Lab 2026">
@@ -127,18 +134,27 @@
 <body>
     <a class="skip" href="#main">Skip to main content</a>
 
-    <div id="main" role="main">
-        <header>
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <ol>
+    <header class="bar wrap">
+    <span class="name"><a href="../index.html">Califano, G.</a></span>
+    <nav class="scale" aria-label="Primary">
+        <a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#teaching" aria-current="true">Teaching</a><a href="../index.html#notes">Notes</a><a href="../index.html#media">Media</a>
+        <span class="line" aria-hidden="true"><canvas class="mark" width="0" height="0"></canvas></span>
+    </nav>
+</header>
+
+<main id="main" class="page teaching read">
+<div class="band wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol class="keep-last">
                     <li><a href="../index.html">Home</a></li>
                     <li>Teaching</li>
                     <li><a href="index.html">Monday Lab</a></li>
                     <li>2026</li>
                 </ol>
             </nav>
-            <h1 class="h1">Monday Lab</h1>
-        </header>
+<h1>Monday Lab</h1>
+</div>
+<div class="body wrap">
 
         <section aria-labelledby="news">
             <h2 id="news" class="visually-hidden">News</h2>
@@ -552,11 +568,13 @@
 
             <p class="deadline">Consegna: <a href="https://docs.google.com/forms/d/e/1FAIpQLSddll6xYr7sWWT_07BrDmzAJgTODk1gLcJSHwh7uXN-brdDDA/viewform?usp=header">Homework 1</a> entro il 22/03/2026</p>
         </section>
+</div>
+</main>
 
-        <footer role="contentinfo">
+<footer class="wrap" role="contentinfo">
             <p><small>© Giovanbattista Califano 2026</small></p>
             <p><small><a href="mailto:info@califano.xyz">info@califano.xyz</a></small></p>
         </footer>
-    </div>
+<script src="../js/scale.js"></script>
 </body>
 </html>

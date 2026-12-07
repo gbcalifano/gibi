@@ -1,0 +1,59 @@
+/* working-papers.html only, loaded after style.css and site.css: brings the #wpt
+   tracker into the site's look (Iosevka, Research colour, no rules). Layout and
+   behaviour of the tracker still come from style.css. */
+body{margin:0;background:var(--sweet);color:var(--ink);font-family:Iosevka,ui-monospace,monospace;max-width:none}
+#wpt{--bg:var(--paper);--fg:var(--ink);--fg-soft:var(--ink);--fg-faint:color-mix(in srgb,var(--ink) 60%,transparent);
+  --sans:Iosevka,ui-monospace,monospace;--mono:Iosevka,ui-monospace,monospace;--panel-2:color-mix(in srgb,var(--ink) 7%,transparent);
+  --fill:color-mix(in srgb,var(--ink) 7%,transparent);
+  background:var(--sweet);min-height:100vh;box-sizing:border-box;max-width:none;margin:0;padding:calc(var(--bar) + 3rem) var(--pad) 6rem;font-family:var(--sans);font-size:1.0625rem;line-height:1.4}
+#wpt *,#wpt *::before,#wpt *::after{border:0!important;letter-spacing:0!important;text-transform:none!important}
+#wpt button,#wpt input,#wpt select,#wpt textarea{font-family:var(--sans)}
+#wpt a{color:inherit;text-decoration:underline;text-underline-offset:.16em}
+#wpt a:hover{background:var(--ink);color:var(--paper)}
+#wpt :is(button,input,select,textarea,a):focus-visible,#wpt .field :is(input,textarea,select):focus,#wpt .title-input:focus{outline:2px solid var(--ink)!important;outline-offset:2px}
+
+/* title row on the same rail as the other inner pages */
+#wpt .mast{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) auto;column-gap:var(--gutter);align-items:start;padding:0}
+#wpt .mast-l{display:contents}
+#wpt .crumb{font-size:1rem;margin:0;flex-direction:column;align-items:flex-start;gap:0}
+#wpt .crumb .sep{display:none}
+#wpt .crumb>:not(.sep)::after{content:" /";white-space:pre}
+#wpt .crumb>:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wpt .mast h1{font-size:1.25rem;line-height:1.4;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+#wpt .auth-wrap{margin:3rem 0 0 calc(var(--rail) + var(--gutter))}
+#wpt .auth-card{padding:0}
+#wpt .auth-card h2{font-size:1.25rem}
+
+/* controls and boxes are told apart by their fill */
+#wpt :is(.btn,.iconbtn,.mode-chip,.chip,.daychip,.badge,.tagx,.token,kbd),#wpt .seg,#wpt .adv,#wpt .tokens,#wpt .addsub,#wpt .bcol-empty,#wpt .empty{background-color:var(--fill)}
+#wpt :is(.btn.primary,.btn:hover,.iconbtn:hover,.chip[aria-pressed="true"],.seg button[aria-pressed="true"],.adv .open:hover){background-color:var(--ink);color:var(--paper)}
+#wpt .btn.primary:hover{background-color:var(--fill);color:var(--ink)}
+#wpt .seg button,#wpt .adv select,#wpt .adv .open{background-color:transparent}
+#wpt .seg button[aria-pressed="true"]{background-color:var(--ink)}
+#wpt .tool-sel,#wpt .search input,#wpt .auth-card input{background-color:var(--paper)}
+#wpt .field :is(input,textarea,select),#wpt .addsub :is(input,select){background-color:var(--fill)}
+#wpt .badge.s-draft .tick{background:currentColor;opacity:.4}
+#wpt .tl-item::before{background:var(--ink)}
+#wpt :is(.toast,.toast.err){background:var(--ink);color:var(--paper);box-shadow:none}
+
+#wpt .overview{background:var(--paper)}
+#wpt .ov-metric .v{font-size:2rem}
+#wpt .toolbar{top:var(--bar);z-index:20;background:var(--sweet);margin-top:2rem}
+#wpt .board{gap:1rem}
+#wpt .bcol-head,#wpt .bcol-body{background:transparent;padding-inline:0}
+#wpt .card{background:var(--paper)}
+#wpt :is(.card:hover,.card:active){box-shadow:none;transform:none}
+/* only the title highlights on hover, never the row or card around it */
+#wpt .tbl tbody tr:hover,#wpt .lrow:hover{background:none}
+#wpt :is(.tbl .ttl:hover,.card:hover .ct,.lrow:hover .lt){background:var(--ink);color:var(--paper);text-decoration:none}
+#wpt .drawer{background:var(--paper)}
+#wpt .title-input{font-size:1.25rem}
+#wpt .foot{margin-top:4rem;padding:0}
+
+@media (max-width:60rem){
+  #wpt{padding-top:calc(var(--bar) + 1.5rem);font-size:1rem}
+  #wpt .mast{grid-template-columns:minmax(0,1fr) auto;row-gap:.75rem}
+  #wpt .crumb{grid-column:1/-1;flex-direction:row;column-gap:1ch}
+  #wpt .auth-wrap{margin-left:0}
+  #wpt .toolbar{position:static}
+}
